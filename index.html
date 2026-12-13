@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome · Cultural Musings Analytics Workspace</title>
+<meta name="description" content="Welcome to the Cultural Musings Analytics Workspace: Word, Excel, PowerPoint, Research, Photo, Video and Speech Studio, with a plain-language guide to output resolution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Spectral:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12050a; --bg2:#1b080e; --panel:#220c13; --panel2:#2c1119; --line:#4a1d28;
+  --crimson:#9b1d33; --crimson2:#c2334d; --gold:#d9b44a; --gold2:#f0d78a; --text:#f3e8d2; --mute:#bda98a;
+  --ok:#8fd19e; --radius:14px;
+  --serif:'Spectral','EB Garamond',Georgia,'Times New Roman',serif;
+  --display:'Cinzel','Trajan Pro',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#3a0f1c 0%,transparent 60%),radial-gradient(900px 600px at 0% 30%,#2a0a16 0%,transparent 55%),var(--bg);
+  color:var(--text);font:17px/1.65 var(--serif);min-height:100vh}
+h1,h2,h3{font-family:var(--display);letter-spacing:.04em;margin:0 0 .5em;color:var(--gold2);font-weight:700}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15}
+h2{font-size:clamp(1.25rem,2.5vw,1.7rem)}
+h3{font-size:1.05rem;color:var(--gold)}
+p{margin:0 0 1em}
+a{color:var(--gold2)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:40;background:rgba(18,5,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:9px;padding-bottom:9px}
+.brand{font-family:var(--display);color:var(--gold2);font-size:.95rem;letter-spacing:.08em;margin-right:auto;white-space:nowrap}
+.brand small{display:block;font:italic .75rem var(--serif);color:var(--mute);letter-spacing:0}
+.ctl{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:.82rem}
+.ctl label{color:var(--mute)}
+.tog{border:1px solid var(--gold);background:transparent;border-radius:999px;padding:3px 12px;font-size:.8rem;color:var(--gold2);min-width:58px}
+.tog[aria-pressed="true"]{background:var(--gold);color:#2a0a10;font-weight:600}
+.ctl input[type=range]{width:84px;accent-color:var(--gold)}
+.chip{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--gold);border-radius:999px;padding:3px 14px 3px 4px;font-size:.85rem}
+.chip .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--gold));display:grid;place-items:center;font:700 .8rem var(--display);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(260px,430px) 1fr;gap:28px;align-items:center;padding:34px 0 18px}
+.stage{position:relative;aspect-ratio:400/480;max-width:430px;width:100%;margin:0 auto}
+.stage svg{width:100%;height:100%;display:block;overflow:visible}
+.bubble{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:min(92%,380px);background:var(--gold2);color:#2a0a10;border-radius:16px;padding:12px 16px;font-size:.95rem;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:3;min-height:3.2em}
+.bubble:after{content:"";position:absolute;left:46%;bottom:-12px;border:12px solid transparent;border-top-color:var(--gold2);border-bottom:0}
+.hero h1 span{display:block;font:italic 400 1.1rem var(--serif);color:var(--mute);letter-spacing:0;margin-top:.5em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.btn{border:1px solid var(--gold);background:linear-gradient(180deg,var(--crimson2),var(--crimson));color:#fff;padding:9px 18px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn:hover{filter:brightness(1.15)}
+
+/* ---------- scroll of welcome ---------- */
+.scrollbox{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel),var(--bg2));margin-top:8px}
+.scrollbox header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-family:var(--display);color:var(--gold);font-size:.85rem;letter-spacing:.1em}
+#scroll{height:260px;overflow-y:auto;padding:16px 22px;scrollbar-width:thin;scrollbar-color:var(--crimson) transparent;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#scroll p{margin:0 0 1.1em}
+#scroll b{color:var(--gold2)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:57px;z-index:30;background:rgba(18,5,10,.95);border-bottom:1px solid var(--line);margin-top:26px}
+.tabs [role=tablist]{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+.tabs [role=tab]{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--mute);padding:8px 16px;border-radius:10px 10px 0 0;font-family:var(--display);font-size:.8rem;letter-spacing:.07em;white-space:nowrap}
+.tabs [role=tab][aria-selected=true]{color:var(--gold2);background:var(--panel);border-color:var(--gold);border-bottom-color:var(--panel)}
+.panel{padding:26px 0 40px;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card ul,.card ol{margin:0;padding-left:1.2em}
+.card li{margin:.35em 0}
+.lead{font-size:1.1rem;color:var(--text);max-width:70ch}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:1px 10px;font-size:.75rem;margin:0 6px 6px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--gold2);font-family:var(--display);font-size:.78rem;letter-spacing:.08em}
+td:first-child{color:var(--gold2);white-space:nowrap}
+.tblwrap{overflow-x:auto;margin:12px 0}
+.note{border-left:3px solid var(--gold);background:rgba(217,180,74,.08);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.calc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end}
+.calc label{display:block;font-size:.78rem;color:var(--mute)}
+.calc input,.calc select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.out{margin-top:12px;font-size:1.05rem;color:var(--gold2)}
+.out small{display:block;color:var(--mute);font-size:.85rem}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:2.4em;margin:.7em 0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:.05em;width:1.7em;height:1.7em;border-radius:50%;background:var(--crimson);border:1px solid var(--gold);display:grid;place-items:center;font:700 .8rem var(--display);color:#fff}
+
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;z-index:100;background:radial-gradient(900px 600px at 50% 0%,#4a1224,#12050a 70%);display:grid;place-items:center;padding:16px;overflow:auto}
+#gate[hidden]{display:none}
+.gatebox{width:min(560px,100%);background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.gatebox h2{text-align:center;font-size:1.5rem}
+.gatebox .sub{text-align:center;color:var(--mute);font-style:italic;margin-bottom:16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f .full{grid-column:1/-1}
+.f label{display:block;font-size:.8rem;color:var(--mute);margin-bottom:3px}
+.f input,.f select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.prefs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 4px;font-size:.9rem}
+.prefs label{display:flex;gap:6px;align-items:center}
+.prefs input{accent-color:var(--gold)}
+.fine{font-size:.78rem;color:var(--mute);margin-top:12px}
+.gatebox .go{width:100%;margin-top:14px;font-size:1.05rem;padding:12px}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;padding:6px;font-size:.85rem}
+
+footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--mute);font-size:.88rem;text-align:center}
+
+/* ---------- wizard animation ---------- */
+.bob{animation:bob 4.2s ease-in-out infinite;transform-origin:200px 440px}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.arm{transform-origin:252px 218px;animation:wave 3.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-7deg)}35%{transform:rotate(11deg)}60%{transform:rotate(-2deg)}}
+.blink{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.sp{transform-box:fill-box;transform-origin:center;animation:tw 1.8s ease-in-out infinite;opacity:0}
+@keyframes tw{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(90deg)}100%{opacity:0;transform:scale(.3) rotate(180deg) translateY(-14px)}}
+.rise{transform-box:fill-box;animation:rise 6s linear infinite;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(20px)}15%{opacity:.9}100%{opacity:0;transform:translateY(-150px)}}
+.beard{transform-origin:200px 180px;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:skewX(-2deg)}}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+
+@media (max-width:820px){.hero{grid-template-columns:1fr}.stage{max-width:340px;margin-top:40px}.tabs{top:0;position:relative}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ GATE: user details & preferences ============ -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gatebox">
+    <h2 id="gateTitle">Svāgatam · Welcome</h2>
+    <p class="sub" id="gateSub">Tell the keeper of the workspace who is arriving.</p>
+    <form id="gateForm" class="f" autocomplete="on">
+      <div class="full"><label for="uName">Your name</label><input id="uName" name="name" maxlength="60" placeholder="e.g. Chandu" autocomplete="name"></div>
+      <div><label for="uRole">You are a</label>
+        <select id="uRole"><option>Researcher</option><option>Author / Writer</option><option>Teacher / Scholar</option><option>Student</option><option>Artist / Performer</option><option>Organisation / NGO</option><option>Other</option></select></div>
+      <div><label for="uOrg">Organisation (optional)</label><input id="uOrg" maxlength="80" autocomplete="organization"></div>
+      <div><label for="uMail">Email (optional)</label><input id="uMail" type="email" maxlength="90" autocomplete="email"></div>
+      <div><label for="uStudio">Favourite studio</label><select id="uStudio"></select></div>
+      <div class="full prefs">
+        <label><input type="checkbox" id="pMusic" checked> Soothing music</label>
+        <label><input type="checkbox" id="pVoice" checked> Spoken welcome note</label>
+        <label><input type="checkbox" id="pScroll" checked> Scrolling summary</label>
+      </div>
+      <button class="btn go full" type="submit">Enter the Workspace ✦</button>
+    </form>
+    <div style="text-align:center"><button class="linkbtn" id="guest" type="button">Continue as guest</button> <button class="linkbtn" id="forget" type="button" hidden>Forget my details</button></div>
+    <p class="fine">Your details stay in this browser only (local storage) and are used to personalise the greeting. Music and voice begin after you press Enter — browsers require that click.</p>
+  </div>
+</div>
+
+<!-- ============ TOP BAR ============ -->
+<div class="bar">
+  <div class="wrap">
+    <div class="brand">CULTURAL MUSINGS<small>Analytics Workspace · index.culturalmusings.com</small></div>
+    <div class="ctl"><label for="tMusic">Music</label><button class="tog" id="tMusic" aria-pressed="false">Off</button>
+      <input type="range" id="vol" min="0" max="100" value="35" aria-label="Music volume"></div>
+    <div class="ctl"><label for="tVoice">Welcome note</label><button class="tog" id="tVoice" aria-pressed="false">Muted</button>
+      <button class="tog" id="replay" title="Replay the welcome note" aria-label="Replay welcome note">↻</button></div>
+    <div class="ctl"><label for="tScroll">Auto-scroll</label><button class="tog" id="tScroll" aria-pressed="false">Off</button></div>
+    <button class="chip" id="userChip" title="Edit your details"><span class="av" id="av">?</span><span id="uShow">Guest</span></button>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Welcome">
+    <div class="stage">
+      <div class="bubble" id="bubble" role="status" aria-live="polite">…</div>
+      <svg viewBox="0 0 400 480" role="img" aria-label="An animated wizard waving a glowing wand">
+        <defs>
+          <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3243d"/><stop offset="1" stop-color="#5d0f20"/></linearGradient>
+          <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d1730"/><stop offset="1" stop-color="#3d0a17"/></linearGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#fff3b8" stop-opacity=".95"/><stop offset="1" stop-color="#f0d78a" stop-opacity="0"/></radialGradient>
+          <polygon id="star" points="0,-9 2.6,-2.8 9,-2.8 3.8,1.2 5.8,8 0,4 -5.8,8 -3.8,1.2 -9,-2.8 -2.6,-2.8"/>
+        </defs>
+        <ellipse cx="200" cy="452" rx="125" ry="14" fill="#000" opacity=".4"/>
+        <g fill="#f0d78a"><circle class="rise" cx="70" cy="380" r="3"/><circle class="rise" style="animation-delay:-2s" cx="330" cy="400" r="2.5"/><circle class="rise" style="animation-delay:-4s" cx="120" cy="420" r="2"/><circle class="rise" style="animation-delay:-3s" cx="290" cy="330" r="3"/></g>
+        <g class="bob">
+          <!-- robe -->
+          <path d="M150 205 Q118 310 82 440 L318 440 Q282 310 250 205 Z" fill="url(#robe)" stroke="#d9b44a" stroke-width="2"/>
+          <path d="M82 440 L318 440" stroke="#d9b44a" stroke-width="9"/>
+          <path d="M200 215 L200 440" stroke="#d9b44a" stroke-width="2" opacity=".6"/>
+          <rect x="146" y="300" width="108" height="14" rx="4" fill="#d9b44a"/><use href="#star" x="200" y="307" fill="#5d0f20" transform="translate(200 307) scale(.9) translate(-200 -307)"/>
+          <!-- left arm -->
+          <path d="M152 218 Q128 260 126 318" stroke="#7a1626" stroke-width="28" stroke-linecap="round" fill="none"/>
+          <circle cx="126" cy="330" r="13" fill="#e8c39e"/>
+          <!-- beard -->
+          <g class="beard"><path d="M160 168 Q150 250 200 322 Q250 250 240 168 Q200 200 160 168 Z" fill="#f6f2ea" stroke="#d6cfc0" stroke-width="2"/>
+            <path d="M185 235 Q200 270 215 235" stroke="#d6cfc0" stroke-width="2" fill="none"/></g>
+          <!-- head -->
+          <circle cx="200" cy="150" r="38" fill="#e8c39e"/>
+          <ellipse cx="200" cy="164" rx="9" ry="7" fill="#d9a77d"/>
+          <path d="M168 178 Q200 160 232 178 Q200 198 168 178 Z" fill="#f6f2ea" stroke="#d6cfc0" stroke-width="1.5"/>
+          <g fill="#2a1a10"><ellipse class="blink" cx="185" cy="147" rx="4" ry="5"/><ellipse class="blink" cx="215" cy="147" rx="4" ry="5"/></g>
+          <path d="M175 136 Q185 130 194 136 M206 136 Q215 130 225 136" stroke="#f6f2ea" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <!-- hat -->
+          <ellipse cx="200" cy="124" rx="88" ry="17" fill="#4a0d1a" stroke="#d9b44a" stroke-width="2"/>
+          <path d="M146 122 C160 80 178 48 196 22 C206 8 228 8 238 20 C226 20 222 32 226 48 C240 82 250 104 256 122 Z" fill="url(#hat)" stroke="#d9b44a" stroke-width="2"/>
+          <path d="M148 118 Q200 134 254 118" stroke="#d9b44a" stroke-width="9" fill="none"/>
+          <g fill="#f0d78a"><use href="#star" transform="translate(196 78) scale(.9)"/><use href="#star" transform="translate(222 58) scale(.6)"/><use href="#star" transform="translate(178 100) scale(.55)"/></g>
+          <!-- wand arm (animated) -->
+          <g class="arm">
+            <path d="M250 218 Q300 205 324 168" stroke="#7a1626" stroke-width="28" stroke-linecap="round" fill="none"/>
+            <path d="M298 200 L312 186" stroke="#d9b44a" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="327" cy="162" r="13" fill="#e8c39e"/>
+            <line x1="327" y1="162" x2="378" y2="84" stroke="#3b2414" stroke-width="6" stroke-linecap="round"/>
+            <line x1="327" y1="162" x2="338" y2="145" stroke="#d9b44a" stroke-width="6" stroke-linecap="round"/>
+            <circle class="glow" cx="380" cy="80" r="30" fill="url(#halo)"/>
+            <use href="#star" fill="#fff3b8" transform="translate(380 80) scale(1.1)"/>
+            <g fill="#f0d78a">
+              <use class="sp" href="#star" transform="translate(405 56) scale(.7)"/>
+              <use class="sp" style="animation-delay:.5s" href="#star" transform="translate(356 50) scale(.55)"/>
+              <use class="sp" style="animation-delay:1s" href="#star" transform="translate(396 108) scale(.5)"/>
+              <use class="sp" style="animation-delay:1.4s" href="#star" transform="translate(360 112) scale(.65)"/>
+              <use class="sp" style="animation-delay:.8s" href="#star" transform="translate(384 30) scale(.45)"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <h1 id="greet">Welcome to the Workspace<span>Seven studios, one standalone workspace — Word, Excel, PowerPoint, Research, Photo, Video and Speech.</span></h1>
+      <p class="lead" id="lead">Write, calculate, present, research, edit images and film, and work with the spoken word — offline or online, with no API keys.</p>
+      <div class="cta" id="cta"></div>
+      <div class="scrollbox">
+        <header><span>THE SCROLL OF WELCOME</span><span id="scrollState" style="font:italic .8rem var(--serif);letter-spacing:0;color:var(--mute)"></span></header>
+        <div id="scroll" tabindex="0" aria-label="Summary of the site and app; scrolls automatically, hover to pause"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABS ============ -->
+  <nav class="tabs" aria-label="Workspace guide"><div role="tablist" id="tablist"></div></nav>
+  <section id="panels" aria-live="polite"></section>
+  <noscript><p class="note">This welcome page needs JavaScript for its animation, tabs and music. The workspace itself is described in full on the studio pages.</p></noscript>
+</main>
+
+<footer><div class="wrap">Cultural Musings · Analytics Workspace · index.culturalmusings.com<br>Written for scholars, authors, teachers and artists — offline-first, key-free, yours.</div></footer>
+
+<script>
+"use strict";
+/* ================================================================
+   CONFIGURATION — edit the specifications here; the whole page updates.
+   ================================================================ */
+const APP_URL = "";   // e.g. "https://index.culturalmusings.com/app" — when set, "Launch" buttons appear
+
+const SPEC = {
+  software: [
+    ["Standalone","One self-contained workspace that runs in the browser and works fully offline once loaded."],
+    ["Familiar ribbon","Office-style ribbons in Word, Excel and PowerPoint Studio: Home, Insert, Layout, Review, View and more."],
+    ["Automatic alignment","Paragraphs, headings, tables, figures and slides are aligned and spaced for you; switch it off any time."],
+    ["Keyless search","Offline and online search with no API keys, available in Research Studio and from the Word right-click menu."],
+    ["Originality check","Compares your text with existing sources so finished documents stay your own."],
+    ["Save anywhere","File ▸ Save and Save As in every studio — to your laptop or desktop, in the formats listed under each studio."],
+    ["Manuscript add-on","Scan or paste images of manuscripts, sculptures and scriptures in any language; right-click a word for its meaning and references."],
+    ["Video transcription","After editing, Video Studio transcribes in the language you choose and shows a summary, a detailed summary and topics."]
+  ],
+  studios: [
+    { id:"word", name:"Word Studio", tag:"Documents, books, manuscripts",
+      what:"A full document editor with the Office-style ribbon, automatic alignment, a manuscript scanner and an originality check.",
+      steps:[
+        "Open the Word Studio tab and choose New, Open, or Scan / Paste image for a manuscript or scripture.",
+        "Type or paste your text. Use Home ▸ Styles for headings and body; spacing, indents and alignment are tidied automatically (Layout ▸ Auto-align).",
+        "Use Insert for pictures, tables, shapes, page numbers and citations; References for contents and footnotes.",
+        "Right-click any word for its meaning and reference. The right-hand panel shows context, history, transcript and summaries.",
+        "Run Review ▸ Originality Check, then fix anything it highlights.",
+        "File ▸ Save or Save As to your laptop or desktop. Choose the Word format and version you need, or PDF at the resolution you want."],
+      features:["Ribbon with all main tabs","Automatic alignment","Right-click meaning & reference","Right panel: context, history, transcript, summary","Scan or paste manuscript / sculpture / scripture images","Originality check","Track changes & comments","Export to PDF with Word formats and versions"],
+      outputs:"DOCX, DOC, DOT, ODT, RTF, HTML, TXT, PDF",
+      res:[["Screen PDF","Images at 150 dpi","E-mail, reading on screen, small file"],
+           ["Print PDF","Images at 300 dpi — an A4 full-page picture is 2480 × 3508 px","Home and office printing, book proofs"],
+           ["Press PDF","Images at 600 dpi","Offset printing, fine line art, scans of delicate text"],
+           ["Scan input","Scan manuscripts at 300 dpi or more; 600 dpi for faded ink or palm-leaf","Best reading accuracy for the manuscript add-on"]] },
+    { id:"excel", name:"Excel Studio", tag:"Spreadsheets, models, charts",
+      what:"A spreadsheet with the full ribbon that goes well beyond column N, with formulas, charts, sorting, filtering and conditional formatting.",
+      steps:[
+        "Open Excel Studio and choose New or Open (XLSX, XLS, CSV, ODS).",
+        "Click a cell and type. Columns continue past N — use the Name Box to jump anywhere (for example AA1).",
+        "Start a formula with = (SUM, AVERAGE, IF, VLOOKUP and the rest); drag the fill handle to copy it.",
+        "Select data and use Insert ▸ Chart. Use Data ▸ Sort, Filter and Subtotal to analyse.",
+        "Format with Home ▸ Number, Conditional Formatting and Cell Styles; Page Layout ▸ Print Area for printing.",
+        "File ▸ Save or Save As; pick XLSX, CSV, PDF or the chart as an image."],
+      features:["Columns beyond N, full grid","Formulas and functions","Charts and sparklines","Sort, filter, freeze panes","Conditional formatting","Named ranges, validation","Print area and page setup"],
+      outputs:"XLSX, XLS, CSV, ODS, PDF, PNG (charts)",
+      res:[["Sheet PDF","Vector text, images at 300 dpi","Printing and sharing finished tables"],
+           ["Chart 1×","96 dpi — 960 × 540 px typical","Web pages, quick screens"],
+           ["Chart 2×","192 dpi — 1920 × 1080 px typical","Sharp slides and high-density displays"],
+           ["Chart 4×","384 dpi — 3840 × 2160 px typical","Print and posters"],
+           ["CSV","No resolution — plain data","Moving data between programs"]] },
+    { id:"ppt", name:"PowerPoint Studio", tag:"Slides, talks, lectures",
+      what:"A slide designer with ribbon, themes, transitions, animations, speaker notes and automatic alignment of every object.",
+      steps:[
+        "Open PowerPoint Studio and choose New, Open or a theme.",
+        "Add slides from Home ▸ New Slide. Pick a layout; titles, text and pictures snap into aligned positions.",
+        "Insert pictures, charts, tables, audio and video; drag to arrange — guides appear as you near alignment.",
+        "Add Transitions between slides and Animations on objects. Write speaker notes under each slide.",
+        "Use Slide Show to rehearse; Slide Sorter to reorder.",
+        "File ▸ Save or Save As (PPTX, PDF, PNG per slide). Choose the slide size and resolution first."],
+      features:["Themes and layouts","Transitions and animations","Speaker notes, Slide Sorter","Auto-alignment and guides","Charts, tables, media","Export slides as images"],
+      outputs:"PPTX, PPT, PDF, PNG (per slide), HTML",
+      res:[["HD","1280 × 720 px (16:9)","Small screens, e-mail"],
+           ["Full HD","1920 × 1080 px (16:9)","Projectors, online classes — the usual choice"],
+           ["4K","3840 × 2160 px (16:9)","Large displays, print posters of a slide"],
+           ["Standard 4:3","1024 × 768 or 2048 × 1536 px","Older projectors"]] },
+    { id:"research", name:"Research Studio", tag:"Search, sources, notes",
+      what:"Find, read, collect and cite. Search works offline on your stored library and online without any API key.",
+      steps:[
+        "Open Research Studio and type your question or keywords. Choose Offline library, Online, or Both.",
+        "Open a result; select text to add it to Notes with its source recorded automatically.",
+        "Group notes under headings; ask for a summary or key points of a source.",
+        "Check Originality on your own paragraph before it goes into a document.",
+        "Send notes and citations to Word Studio, or export a research dossier."],
+      features:["Offline + online search, no keys","Source tracking and citations","Notes, tags and collections","Summaries and key points","Originality check","Send to Word / PowerPoint Studio"],
+      outputs:"DOCX, PDF, Markdown, HTML, TXT, BibTeX-style citations",
+      res:[["Figures","150 dpi screen, 300 dpi print","Charts and images inside a dossier"],
+           ["Text exports","No resolution — plain text","Notes, citations, bibliographies"]] },
+    { id:"photo", name:"Photo Studio", tag:"Photographs, scans, artwork",
+      what:"Edit pictures with crop, rotate, exposure, colour, sharpening, text, layers and retouching, then export at exactly the size you need.",
+      steps:[
+        "Open Photo Studio and choose Open or Paste an image (or scan one).",
+        "Crop and straighten first. Then adjust Exposure, Contrast, Saturation and Sharpness.",
+        "Use Retouch for spots and blemishes; add Text, shapes or layers if needed.",
+        "Open Export. Pick a purpose — Web, Social, Print or Archive — or enter exact pixels.",
+        "Check the preview and the file size, then Save As PNG, JPEG or WEBP."],
+      features:["Crop, rotate, straighten","Exposure, contrast, colour, sharpen, blur","Layers and text","Retouch and clone","Batch resize","Purpose-based export presets"],
+      outputs:"PNG (lossless), JPEG, WEBP, BMP, PDF",
+      res:[["Web","72–96 ppi, long edge 1920–2048 px","Websites, blogs, e-mail"],
+           ["Social","1080 × 1080, 1080 × 1350, 1920 × 1080 px","Posts, stories, thumbnails"],
+           ["Print 300 ppi","A4 2480 × 3508 · A3 3508 × 4961 · 4×6 in 1200 × 1800 px","Photos and magazines"],
+           ["Archive 600 ppi","A4 4961 × 7016 px","Preserving scans, large prints"],
+           ["Largest size","Up to 8192 px on a side","Limit set to keep the browser stable"]] },
+    { id:"video", name:"Video Studio", tag:"Editing, titles, transcription",
+      what:"A timeline editor in the spirit of Kdenlive: multiple tracks, cutting, transitions, titles, effects and audio mixing — with automatic transcription once you finish.",
+      steps:[
+        "Open Video Studio and add clips to the Project Bin (video, audio, pictures, or from the YouTube add-on).",
+        "Drag clips to the timeline. Use Split, Trim and Ripple Delete to cut.",
+        "Add Transitions, Titles and Effects; use keyframes to animate position, zoom or volume.",
+        "Mix audio on its own track; adjust levels and fades.",
+        "When editing is done, choose Transcribe, pick the language, and read the Summary, Detailed Summary and Topics on screen.",
+        "Render: choose resolution, frame rate and format, then Save As."],
+      features:["Multi-track timeline","Split, trim, ripple, speed","Transitions, titles, effects, keyframes","Audio mixing and fades","Automatic transcription, any language you choose","Summary, detailed summary, topics","YouTube add-on"],
+      outputs:"MP4 (H.264), WebM, GIF, audio-only MP3/WAV, SRT/TXT transcript",
+      res:[["480p","854 × 480 px · about 1.5 Mbps","Very small files, previews"],
+           ["720p HD","1280 × 720 px · about 4 Mbps","Mobile viewing, quick uploads"],
+           ["1080p Full HD","1920 × 1080 px · about 8 Mbps","Standard for YouTube and lectures"],
+           ["1440p QHD","2560 × 1440 px · about 16 Mbps","Sharper screens and detailed graphics"],
+           ["2160p 4K","3840 × 2160 px · about 35 Mbps","Archive, large displays — big files"],
+           ["Frame rate","24 (film), 25/30 (TV, web), 50/60 (smooth motion)","Match your source clips"]] },
+    { id:"speech", name:"Speech Studio", tag:"Voice, dictation, narration",
+      what:"Record, dictate, transcribe and read aloud. Turn speech into text, text into spoken narration, and tidy recordings.",
+      steps:[
+        "Open Speech Studio and choose Record, Open audio, or Type text to read aloud.",
+        "To dictate or transcribe: pick the language and press Start. Words appear as you speak or as the file plays.",
+        "To narrate: paste text, choose a voice, speed and pitch, and press Play.",
+        "Trim the start and end, normalise the volume, and reduce background noise.",
+        "Export the audio, or send the transcript to Word Studio or the Video Studio timeline."],
+      features:["Record and dictate","Transcribe audio files","Text-to-speech narration","Voice, speed and pitch","Trim, normalise, noise reduction","Transcript export"],
+      outputs:"WAV, MP3, OGG, TXT, SRT, DOCX (transcript)",
+      res:[["16 kHz mono","16-bit · ≈ 1.9 MB per minute (WAV)","Dictation and recognition — smallest, clear for speech"],
+           ["22.05 kHz","16-bit · ≈ 2.6 MB per minute mono","Voice-overs and light podcasts"],
+           ["44.1 kHz","16-bit · ≈ 10.1 MB per minute stereo","Music and CD-quality audio"],
+           ["48 kHz","24-bit · ≈ 17.3 MB per minute stereo","Video and broadcast work"],
+           ["MP3 / OGG","128–320 kbps","Sharing: much smaller than WAV"]] }
+  ]
+};
+
+const SCROLL_TEXT = [
+  "<b>The Cultural Musings Analytics Workspace</b> is one standalone place to write, calculate, present, research, edit pictures and films, and work with the spoken word.",
+  "<b>Word Studio</b> — documents and books with the familiar ribbon, automatic alignment, a scanner for manuscripts and scriptures, right-click meanings, and an originality check.",
+  "<b>Excel Studio</b> — a spreadsheet that goes far beyond column N, with formulas, charts, sorting, filtering and formatting.",
+  "<b>PowerPoint Studio</b> — slides with themes, transitions, animations, speaker notes and automatic alignment.",
+  "<b>Research Studio</b> — offline and online search without any key, with notes, citations and summaries that flow into your documents.",
+  "<b>Photo Studio</b> — crop, correct, retouch and export pictures at exactly the size and sharpness you choose.",
+  "<b>Video Studio</b> — a multi-track timeline, titles and effects; when you finish it transcribes in your chosen language and gives a summary, a detailed summary and topics.",
+  "<b>Speech Studio</b> — record, dictate, transcribe and narrate; trim and clean the sound.",
+  "<b>Saving</b> — every File menu offers Save and Save As to your laptop or desktop, in the formats that studio supports.",
+  "<b>Resolution</b> — choose it by destination: screen, print, press or broadcast. A bigger number only helps if the source holds that much detail. The Resolution tab explains pixels, dots per inch, frame sizes and sample rates, with calculators.",
+  "<b>Music and voice</b> — use the controls above to mute the welcome note or the music, change the volume, or pause the scroll. Choose a studio below to begin."
+];
+
+/* ================================================================
+   helpers
+   ================================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, attrs={}, kids=[]) => {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) { if (k==="class") n.className=v; else if (k==="html") n.innerHTML=v; else if (k==="text") n.textContent=v; else n.setAttribute(k,v); }
+  (Array.isArray(kids)?kids:[kids]).forEach(c => n.append(c));
+  return n;
+};
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================================================================
+   state
+   ================================================================ */
+let profile = store.get("cm_profile") || null;
+const prefs = Object.assign({music:true, voice:true, scroll:true, vol:35}, store.get("cm_prefs")||{});
+const state = { music:false, voice:false, scroll:false, entered:false };
+
+/* ================================================================
+   Music — generative, slow, soothing (Web Audio; no files needed)
+   D-major pentatonic over a soft D–A drone with long reverb
+   ================================================================ */
+const Music = (() => {
+  let ctx, master, bus, timer, started=false, volume=.35;
+  const NOTES = [146.83,196.0,220.0,293.66,329.63,369.99,440.0,493.88,587.33,659.25]; // D3 G3 A3 D4 E4 F#4 A4 B4 D5 E5
+  function impulse(c, secs, decay){
+    const len = Math.floor(c.sampleRate*secs), b = c.createBuffer(2,len,c.sampleRate);
+    for (let ch=0; ch<2; ch++){ const d=b.getChannelData(ch); for (let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay); }
+    return b;
+  }
+  function build(){
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value=-24; comp.ratio.value=3;
+    bus = ctx.createGain();
+    const lp = ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2200; lp.Q.value=.3;
+    const rev = ctx.createConvolver(); rev.buffer = impulse(ctx,5,2.6);
+    const wet = ctx.createGain(); wet.gain.value=.55; const dry = ctx.createGain(); dry.gain.value=.55;
+    bus.connect(lp); lp.connect(dry); lp.connect(rev); rev.connect(wet); dry.connect(comp); wet.connect(comp); comp.connect(master); master.connect(ctx.destination);
+    // drone: D2, A2, D3 with slow breathing
+    [[73.42,.07],[110.0,.05],[146.83,.04],[220.0,.02]].forEach(([f,g],i) => {
+      for (const det of [-3,3]) {
+        const o = ctx.createOscillator(); o.type="sine"; o.frequency.value=f; o.detune.value=det;
+        const gn = ctx.createGain(); gn.gain.value=g;
+        const lfo = ctx.createOscillator(); lfo.frequency.value=.05+i*.017; const lg = ctx.createGain(); lg.gain.value=g*.5;
+        lfo.connect(lg); lg.connect(gn.gain); o.connect(gn); gn.connect(bus); o.start(); lfo.start();
+      }
+    });
+  }
+  function pluck(){
+    if (!ctx || ctx.state!=="running") return;
+    const f = NOTES[Math.floor(Math.random()*NOTES.length)], t = ctx.currentTime+.02;
+    const o = ctx.createOscillator(); o.type = Math.random()<.5 ? "triangle" : "sine"; o.frequency.value=f;
+    const o2 = ctx.createOscillator(); o2.type="sine"; o2.frequency.value=f*2.0; o2.detune.value=4;
+    const g = ctx.createGain(), g2 = ctx.createGain(); g2.gain.value=.25;
+    const peak = .09+Math.random()*.05;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+.04); g.gain.exponentialRampToValueAtTime(.0005,t+5.5);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(bus); o.start(t); o2.start(t); o.stop(t+6); o2.stop(t+6);
+  }
+  function loop(){
+    pluck(); if (Math.random()<.25) setTimeout(pluck, 350+Math.random()*500);
+    timer = setTimeout(loop, 1800+Math.random()*2800);
+  }
+  return {
+    async on(){
+      if (!ctx) build();
+      await ctx.resume();
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(volume, ctx.currentTime, 1.2);
+      if (!started){ started=true; loop(); }
+    },
+    off(){ if (!ctx) return; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .35); },
+    setVol(v){ volume = Math.max(0,Math.min(1,v)); if (ctx && state.music) master.gain.setTargetAtTime(volume, ctx.currentTime, .2); },
+    pause(){ if (ctx && ctx.state==="running") ctx.suspend(); },
+    resume(){ if (ctx && state.music && ctx.state==="suspended") ctx.resume(); }
+  };
+})();
+
+/* ================================================================
+   Welcome note — spoken (if on) and always shown in the bubble
+   ================================================================ */
+const Welcome = (() => {
+  let token = 0, voice = null;
+  const synth = window.speechSynthesis;
+  function pickVoice(){
+    if (!synth) return;
+    const vs = synth.getVoices(); if (!vs.length) return;
+    voice = vs.find(v=>/en[-_]IN/i.test(v.lang)) || vs.find(v=>/en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  }
+  if (synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
+  function lines(){
+    const n = (profile && profile.name) ? profile.name : "friend";
+    const fav = profile && profile.studio ? SPEC.studios.find(s=>s.id===profile.studio) : null;
+    const L = [
+      "Svāgatam, " + n + ". Welcome to the Cultural Musings Analytics Workspace.",
+      "I keep this workspace. With one wave of my wand, seven studios open for you: Word, Excel, PowerPoint, Research, Photo, Video and Speech.",
+      "Everything is standalone. Search works offline and online without any keys, pages align themselves, and every File menu saves to your laptop or desktop.",
+      "Before you export, choose your resolution by destination: screen, print, or broadcast. The Resolution tab explains pixels, dots per inch, video frame sizes and audio sample rates in plain words."
+    ];
+    if (fav) L.push("Your favourite, " + fav.name + ", is one click away in the tabs below.");
+    L.push("You may mute my voice or the music from the top bar at any time. Choose a studio, and let us begin.");
+    return L;
+  }
+  function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+  function speak(text, my){
+    return new Promise(res => {
+      if (!synth || !state.voice) return res(false);
+      const u = new SpeechSynthesisUtterance(text); u.rate=.92; u.pitch=.95; u.volume=1; if (voice) { u.voice=voice; u.lang=voice.lang; }
+      let done=false; const fin=()=>{ if(!done){done=true; res(true);} };
+      u.onend=fin; u.onerror=fin; setTimeout(fin, 4000 + text.length*95);
+      synth.speak(u);
+    });
+  }
+  async function run(){
+    const my = ++token; if (synth) synth.cancel();
+    const bub = $("#bubble");
+    for (const line of lines()){
+      if (my!==token) return;
+      bub.textContent = line;
+      const spoke = await speak(line, my);
+      if (my!==token) return;
+      await wait(spoke ? 450 : Math.max(2600, line.length*55));
+    }
+    if (my===token) bub.textContent = (profile&&profile.name ? profile.name + ", " : "") + "choose a studio below ✦";
+  }
+  function stop(){ token++; if (synth) synth.cancel(); }
+  return { run, stop };
+})();
+
+/* ================================================================
+   Auto-scrolling summary
+   ================================================================ */
+const Scroller = (() => {
+  const box = $("#scroll"); let hover=false, acc=0, hold=0, touch=false;
+  SCROLL_TEXT.forEach(t => box.append(el("p",{html:t})));
+  box.addEventListener("mouseenter",()=>hover=true); box.addEventListener("mouseleave",()=>hover=false);
+  box.addEventListener("focus",()=>hover=true); box.addEventListener("blur",()=>hover=false);
+  box.addEventListener("touchstart",()=>touch=true,{passive:true}); box.addEventListener("touchend",()=>setTimeout(()=>touch=false,2500),{passive:true});
+  function tick(ts){
+    if (state.scroll && !hover && !touch && !reduced && !document.hidden){
+      if (ts < hold) { /* waiting at an end */ }
+      else {
+        acc += .45;
+        if (acc >= 1){ box.scrollTop += Math.floor(acc); acc -= Math.floor(acc); }
+        if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2){ hold = ts + 3000; setTimeout(()=>{ box.scrollTop = 0; }, 3000); }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  $("#scrollState").textContent = "";
+})();
+
+/* ================================================================
+   Controls
+   ================================================================ */
+function paintToggles(){
+  const set = (id, on, onTxt, offTxt) => { const b=$(id); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? onTxt : offTxt; };
+  set("#tMusic", state.music, "On", "Off");
+  set("#tVoice", state.voice, "On", "Muted");
+  set("#tScroll", state.scroll, "On", "Off");
+  $("#scrollState").textContent = state.scroll ? "scrolling · hover to pause" : "paused";
+}
+function savePrefs(){ store.set("cm_prefs", {music:state.music, voice:state.voice, scroll:state.scroll, vol:+$("#vol").value}); }
+
+$("#tMusic").addEventListener("click", async () => { state.music=!state.music; paintToggles(); if (state.music) await Music.on(); else Music.off(); savePrefs(); });
+$("#vol").addEventListener("input", e => { Music.setVol(e.target.value/100); savePrefs(); });
+$("#tVoice").addEventListener("click", () => { state.voice=!state.voice; paintToggles(); if (!state.voice && window.speechSynthesis) speechSynthesis.cancel(); savePrefs(); });
+$("#replay").addEventListener("click", () => { Welcome.run(); });
+$("#tScroll").addEventListener("click", () => { state.scroll=!state.scroll; paintToggles(); savePrefs(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { Music.pause(); if (window.speechSynthesis) speechSynthesis.pause(); } else { Music.resume(); if (window.speechSynthesis) speechSynthesis.resume(); } });
+
+/* ================================================================
+   Gate (user details)
+   ================================================================ */
+const gate = $("#gate");
+SPEC.studios.forEach(s => $("#uStudio").append(el("option",{value:s.id,text:s.name})));
+function fillGate(){
+  if (profile){
+    $("#uName").value = profile.name||""; $("#uRole").value = profile.role||"Researcher"; $("#uOrg").value = profile.org||"";
+    $("#uMail").value = profile.mail||""; $("#uStudio").value = profile.studio||"word";
+    $("#gateTitle").textContent = "Welcome back" + (profile.name ? ", " + profile.name : "");
+    $("#gateSub").textContent = "Check your details and enter — or change anything first.";
+    $("#forget").hidden = false;
+  }
+  $("#pMusic").checked = prefs.music; $("#pVoice").checked = prefs.voice; $("#pScroll").checked = prefs.scroll;
+}
+function paintUser(){
+  const n = (profile && profile.name) ? profile.name : "Guest";
+  $("#uShow").textContent = n; $("#av").textContent = n.trim().charAt(0).toUpperCase() || "?";
+  $("#greet").firstChild.textContent = (profile && profile.name) ? "Welcome, " + profile.name : "Welcome to the Workspace";
+  if (profile && profile.org) $("#lead").textContent = profile.role + " · " + profile.org + " — your studios are ready, offline or online, with no API keys.";
+  else if (profile && profile.role) $("#lead").textContent = profile.role + " — your studios are ready, offline or online, with no API keys.";
+}
+async function enter(guest){
+  if (!guest){
+    profile = { name:$("#uName").value.trim().slice(0,60), role:$("#uRole").value, org:$("#uOrg").value.trim().slice(0,80),
+                mail:$("#uMail").value.trim().slice(0,90), studio:$("#uStudio").value };
+    store.set("cm_profile", profile);
+  } else { profile = profile || null; }
+  state.music = $("#pMusic").checked; state.voice = $("#pVoice").checked; state.scroll = $("#pScroll").checked;
+  $("#vol").value = prefs.vol; Music.setVol($("#vol").value/100);
+  gate.hidden = true; state.entered = true; paintUser(); paintToggles(); savePrefs();
+  if (state.music) { try { await Music.on(); } catch(e){ state.music=false; paintToggles(); } }
+  if (profile && profile.studio) selectTab(profile.studio, false);
+  Welcome.run();
+}
+$("#gateForm").addEventListener("submit", e => { e.preventDefault(); enter(false); });
+$("#guest").addEventListener("click", () => enter(true));
+$("#forget").addEventListener("click", () => { store.del("cm_profile"); store.del("cm_prefs"); profile=null; $("#gateForm").reset(); $("#forget").hidden=true; $("#gateTitle").textContent="Svāgatam · Welcome"; paintUser(); });
+$("#userChip").addEventListener("click", () => { Welcome.stop(); fillGate(); gate.hidden = false; $("#uName").focus(); });
+
+/* ================================================================
+   Tabs & panels
+   ================================================================ */
+const TABS = [{id:"overview",label:"Overview"}, ...SPEC.studios.map(s=>({id:s.id,label:s.name})), {id:"resolution",label:"Resolution"}];
+const tablist = $("#tablist"), panels = $("#panels");
+TABS.forEach(t => tablist.append(el("button",{role:"tab",id:"tab-"+t.id,"aria-controls":"panel-"+t.id,"aria-selected":"false",tabindex:"-1",text:t.label})));
+
+function table(head, rows){
+  const t = el("table"); const thead = el("thead",{},el("tr",{},head.map(h=>el("th",{text:h}))));
+  const tb = el("tbody"); rows.forEach(r => tb.append(el("tr",{},r.map(c=>el("td",{text:c})))));
+  t.append(thead,tb); return el("div",{class:"tblwrap"},t);
+}
+function overview(){
+  const d = el("div");
+  d.append(el("h2",{text:"What the workspace is"}),
+    el("p",{class:"lead",text:"A standalone workspace of seven studios for scholars, authors, teachers, artists and organisations. It runs in your browser, works offline once loaded, and needs no API keys for search."}));
+  const g = el("div",{class:"grid"});
+  SPEC.software.forEach(([h,p]) => g.append(el("div",{class:"card"},[el("h3",{text:h}),el("p",{text:p,style:"margin:0"})])));
+  d.append(g, el("h2",{text:"The tabs at a glance",style:"margin-top:28px"}));
+  const g2 = el("div",{class:"grid"});
+  SPEC.studios.forEach(s => { const b = el("button",{class:"card",style:"text-align:left;cursor:pointer;color:inherit"},[el("h3",{text:s.name}),el("p",{text:s.tag,style:"margin:0 0 6px;color:var(--mute);font-style:italic"}),el("p",{text:s.what,style:"margin:0;font-size:.92rem"})]);
+    b.addEventListener("click",()=>selectTab(s.id,true)); g2.append(b); });
+  d.append(g2);
+  d.append(el("div",{class:"note",html:"<b>How to use this page:</b> pick a tab for step-by-step guidance. Each studio lists what it can save and the output resolutions available. The <b>Resolution</b> tab explains the numbers and has calculators."}));
+  return d;
+}
+function studio(s){
+  const d = el("div");
+  d.append(el("h2",{text:s.name}), el("p",{class:"lead",text:s.what}));
+  const tags = el("div"); s.features.forEach(f => tags.append(el("span",{class:"tag",text:f}))); d.append(tags);
+  const g = el("div",{class:"grid",style:"margin-top:14px"});
+  const ol = el("ol",{class:"steps"}); s.steps.forEach(x => ol.append(el("li",{text:x})));
+  g.append(el("div",{class:"card"},[el("h3",{text:"How to use it"}),ol]));
+  const right = el("div",{class:"card"},[el("h3",{text:"Saves as"}),el("p",{text:s.outputs}),
+    el("h3",{text:"Output resolution",style:"margin-top:1em"}),
+    el("p",{text:"Pick the setting that matches where the result will be used. More pixels give more detail only if the source has it.",style:"font-size:.92rem;color:var(--mute)"})]);
+  g.append(right); d.append(g);
+  d.append(el("h3",{text:s.name + " — output options",style:"margin-top:22px"}), table(["Option","Specification","Best for"], s.res));
+  if (APP_URL) d.append(el("a",{class:"btn",href:APP_URL+"#"+s.id,text:"Launch "+s.name}));
+  return d;
+}
+/* ---------- resolution tab ---------- */
+function resolution(){
+  const d = el("div");
+  d.append(el("h2",{text:"Output resolution, explained"}),
+    el("p",{class:"lead",text:"Resolution is how much detail a file holds. Every studio lets you choose it when you save or export — here is what the numbers mean and how to choose."}));
+  const g = el("div",{class:"grid"});
+  [["Pixels (pictures, slides, video)","A pixel is one dot of colour. A picture of 1920 × 1080 has 1920 dots across and 1080 down — about 2.1 megapixels. More pixels hold more detail."],
+   ["DPI / PPI (printing)","Dots per inch says how tightly pixels are packed on paper. 72–96 suits screens, 150 suits drafts, 300 suits good printing, 600 suits fine art and press work."],
+   ["Frame size and rate (video)","Size is 720p, 1080p, 4K. Frame rate (24, 30, 60 per second) is how many pictures appear each second. Higher means sharper and smoother, but a much larger file."],
+   ["Sample rate and bit depth (sound)","Sample rate (16, 44.1, 48 kHz) is how often the sound is measured each second; bit depth (16 or 24) is how finely. Speech needs little; music and film need more."]]
+   .forEach(([h,p]) => g.append(el("div",{class:"card"},[el("h3",{text:h}),el("p",{text:p,style:"margin:0"})])));
+  d.append(g);
+  d.append(el("div",{class:"note",html:"<b>The one rule:</b> pixels = size in inches × DPI. A 8.27 × 11.69 inch (A4) page at 300 DPI needs 2480 × 3508 pixels."}));
+
+  // Print calculator
+  const c1 = el("div",{class:"card",style:"margin-top:16px"});
+  c1.append(el("h3",{text:"Print size calculator"}));
+  c1.innerHTML += `<div class="calc">
+    <div><label for="cPre">Paper</label><select id="cPre"><option value="210,297,mm">A4</option><option value="297,420,mm">A3</option><option value="148,210,mm">A5</option><option value="8.5,11,in">US Letter</option><option value="4,6,in">4 × 6 in photo</option><option value="5,7,in">5 × 7 in photo</option><option value="custom">Custom</option></select></div>
+    <div><label for="cW">Width</label><input id="cW" type="number" min="0.1" step="any" value="210"></div>
+    <div><label for="cH">Height</label><input id="cH" type="number" min="0.1" step="any" value="297"></div>
+    <div><label for="cU">Unit</label><select id="cU"><option>mm</option><option>cm</option><option>in</option></select></div>
+    <div><label for="cD">DPI</label><select id="cD"><option>72</option><option>96</option><option>150</option><option selected>300</option><option>600</option></select></div></div>
+    <div class="out" id="cOut"></div>`;
+  d.append(c1);
+
+  // Video estimator
+  const c2 = el("div",{class:"card",style:"margin-top:16px"});
+  c2.append(el("h3",{text:"Video size estimator"}));
+  c2.innerHTML += `<div class="calc">
+    <div><label for="vRes">Resolution</label><select id="vRes"><option value="1.5">480p · 854×480</option><option value="4">720p · 1280×720</option><option value="8" selected>1080p · 1920×1080</option><option value="16">1440p · 2560×1440</option><option value="35">4K · 3840×2160</option></select></div>
+    <div><label for="vMin">Length (minutes)</label><input id="vMin" type="number" min="0.1" step="any" value="10"></div></div>
+    <div class="out" id="vOut"></div>`;
+  d.append(c2);
+
+  // Audio estimator
+  const c3 = el("div",{class:"card",style:"margin-top:16px"});
+  c3.append(el("h3",{text:"Audio size estimator (uncompressed WAV)"}));
+  c3.innerHTML += `<div class="calc">
+    <div><label for="aRate">Sample rate</label><select id="aRate"><option value="16000">16 kHz</option><option value="22050">22.05 kHz</option><option value="44100" selected>44.1 kHz</option><option value="48000">48 kHz</option></select></div>
+    <div><label for="aBits">Bit depth</label><select id="aBits"><option value="16" selected>16-bit</option><option value="24">24-bit</option></select></div>
+    <div><label for="aCh">Channels</label><select id="aCh"><option value="1">Mono</option><option value="2" selected>Stereo</option></select></div>
+    <div><label for="aMin">Length (minutes)</label><input id="aMin" type="number" min="0.1" step="any" value="5"></div></div>
+    <div class="out" id="aOut"></div>`;
+  d.append(c3);
+
+  d.append(el("h3",{text:"Every studio at a glance",style:"margin-top:26px"}));
+  const rows = []; SPEC.studios.forEach(s => s.res.forEach(r => rows.push([s.name, r[0], r[1], r[2]])));
+  d.append(table(["Studio","Option","Specification","Best for"], rows));
+
+  d.append(el("h3",{text:"Choosing by destination"}),
+    table(["Destination","Choose"],[
+      ["On screen / e-mail / web","Pictures 72–96 ppi, long edge ≤ 2048 px · slides 1920 × 1080 · video 720p or 1080p · audio MP3"],
+      ["Home or office printing","Pictures and PDF images at 300 dpi · charts at 2×–4×"],
+      ["Book, press, fine art","600 dpi for scans and line art · PDF 'Press' setting"],
+      ["Classroom or conference projector","Slides 1920 × 1080 · video 1080p · audio 44.1 or 48 kHz"],
+      ["Archive / large display","Photo 600 ppi · video 4K · audio 48 kHz 24-bit — expect large files"],
+      ["Dictation and transcription","Audio 16 kHz mono — small and clear for speech"]]));
+  d.append(el("div",{class:"note",html:"<b>Remember:</b> exporting at a higher setting than the original never adds detail. A 720p clip saved as 4K, or a 72 dpi image saved as 300 dpi, only makes a bigger file. Capture or scan at the quality you will need, then export at the quality your destination needs."}));
+  return d;
+}
+function wireCalc(){
+  const num = id => parseFloat($(id).value);
+  const fmt = n => n.toLocaleString(undefined,{maximumFractionDigits:2});
+  function print(){
+    const w=num("#cW"), h=num("#cH"), u=$("#cU").value, dpi=num("#cD");
+    const inch = v => u==="mm" ? v/25.4 : u==="cm" ? v/2.54 : v;
+    if (!(w>0&&h>0)) { $("#cOut").textContent="Enter a size."; return; }
+    const pw=Math.round(inch(w)*dpi), ph=Math.round(inch(h)*dpi), mp=pw*ph/1e6, mb=pw*ph*3/1e6;
+    $("#cOut").innerHTML = "";
+    $("#cOut").append(document.createTextNode(fmt(pw)+" × "+fmt(ph)+" pixels"), el("small",{text:fmt(mp)+" megapixels · about "+fmt(mb)+" MB uncompressed (24-bit colour)"}));
+  }
+  $("#cPre").addEventListener("change", e => { if (e.target.value==="custom") return; const [w,h,u]=e.target.value.split(","); $("#cW").value=w; $("#cH").value=h; $("#cU").value=u; print(); });
+  ["#cW","#cH","#cU","#cD"].forEach(i => $(i).addEventListener("input", () => { if (i==="#cW"||i==="#cH") $("#cPre").value="custom"; print(); }));
+  function video(){
+    const br=num("#vRes"), m=num("#vMin"); if (!(m>0)) return;
+    const mb = br*60*m/8; $("#vOut").innerHTML=""; $("#vOut").append(document.createTextNode("≈ "+(mb>=1000? fmt(mb/1000)+" GB" : fmt(mb)+" MB")), el("small",{text:"at about "+br+" Mbps (typical H.264 quality). Real files vary with the picture."}));
+  }
+  ["#vRes","#vMin"].forEach(i => $(i).addEventListener("input", video));
+  function audio(){
+    const r=num("#aRate"), b=num("#aBits"), c=num("#aCh"), m=num("#aMin"); if (!(m>0)) return;
+    const mbmin = r*b/8*c*60/1e6, total = mbmin*m;
+    $("#aOut").innerHTML=""; $("#aOut").append(document.createTextNode("≈ "+fmt(total)+" MB"), el("small",{text:fmt(mbmin)+" MB per minute. MP3 at 128 kbps is about 0.96 MB per minute."}));
+  }
+  ["#aRate","#aBits","#aCh","#aMin"].forEach(i => $(i).addEventListener("input", audio));
+  print(); video(); audio();
+}
+const builders = { overview, resolution };
+SPEC.studios.forEach(s => builders[s.id] = () => studio(s));
+function selectTab(id, scroll){
+  if (!TABS.find(t=>t.id===id)) id="overview";
+  TABS.forEach(t => { const b=$("#tab-"+t.id); const on=t.id===id; b.setAttribute("aria-selected",String(on)); b.tabIndex = on?0:-1; });
+  panels.innerHTML = "";
+  const p = el("div",{class:"panel",role:"tabpanel",id:"panel-"+id,"aria-labelledby":"tab-"+id}); p.append(builders[id]()); panels.append(p);
+  if (id==="resolution") wireCalc();
+  if (history.replaceState) history.replaceState(null,"","#"+id);
+  if (scroll) $(".tabs").scrollIntoView({behavior: reduced?"auto":"smooth", block:"start"});
+  $("#tab-"+id).scrollIntoView({inline:"center",block:"nearest"});
+}
+tablist.addEventListener("click", e => { const b=e.target.closest("[role=tab]"); if (b) selectTab(b.id.slice(4), false); });
+tablist.addEventListener("keydown", e => {
+  const i = TABS.findIndex(t => $("#tab-"+t.id).getAttribute("aria-selected")==="true"); let n=i;
+  if (e.key==="ArrowRight") n=(i+1)%TABS.length; else if (e.key==="ArrowLeft") n=(i-1+TABS.length)%TABS.length; else if (e.key==="Home") n=0; else if (e.key==="End") n=TABS.length-1; else return;
+  e.preventDefault(); selectTab(TABS[n].id,false); $("#tab-"+TABS[n].id).focus();
+});
+
+/* hero shortcuts */
+(function(){
+  const cta = $("#cta");
+  [["Word","word"],["Excel","excel"],["PowerPoint","ppt"],["Research","research"],["Photo","photo"],["Video","video"],["Speech","speech"]].forEach(([l,id]) => {
+    const b = el("button",{class:"btn ghost",text:l+" Studio"}); b.addEventListener("click",()=>selectTab(id,true)); cta.append(b);
+  });
+  const r = el("button",{class:"btn",text:"Resolution guide"}); r.addEventListener("click",()=>selectTab("resolution",true)); cta.append(r);
+})();
+
+/* ---------- start ---------- */
+(function init(){
+  fillGate(); paintUser(); paintToggles();
+  $("#vol").value = prefs.vol;
+  const h = (location.hash||"").slice(1);
+  selectTab(TABS.find(t=>t.id===h) ? h : "overview", false);
+  $("#bubble").textContent = "Press Enter on the welcome card and I shall begin…";
+  setTimeout(()=>{ const f=$("#uName"); if (f && !gate.hidden) f.focus(); }, 50);
+})();
+</script>
+</body>
+</html>
